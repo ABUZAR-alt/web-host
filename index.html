@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Create your webpage | Abuzar</title>
+    <style>
+        body {
+            background: linear-gradient(135deg, #051829, #436668);
+            margin: 0;
+            padding: 0;
+            font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+            color: #222;
+        }
+
+        h1,
+        h2,
+        h3 {
+            text-align: center;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        .container {
+            max-width: 950px;
+            margin: auto;
+            background: #ffffffc7;
+            padding: 25px;
+            border-radius: 20px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+            backdrop-filter: blur(6px);
+            margin-top: 4vh;
+        }
+
+        button {
+            display: block;
+            width: 100%;
+            padding: 14px;
+            margin: 10px 0;
+            border: none;
+            border-radius: 12px;
+            font-size: 17px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.25);
+        }
+
+        .btn-blue {
+            background: #0400ff;
+            color: white;
+        }
+
+        .btn-pink {
+            background: #0501f8;
+            color: white;
+        }
+
+        .btn-green {
+            background: #28a745;
+            color: white;
+        }
+
+        .btn-gray {
+            background: #555;
+            color: white;
+        }
+
+        .btn-orange {
+            background: #00ff0d;
+            color: rgb(8, 8, 8);
+        }
+
+        /* ✅ New Button Color */
+
+        input,
+        textarea {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border: 1px solid #ccc;
+            border-radius: 12px;
+            font-size: 15px;
+            font-family: monospace;
+            transition: 0.2s ease-in-out;
+        }
+
+        input:focus,
+        textarea:focus {
+            border-color: #007BFF;
+            outline: none;
+            box-shadow: 0 0 6px rgba(0, 123, 255, 0.5);
+        }
+
+        textarea {
+            min-height: 180px;
+            resize: vertical;
+        }
+
+        iframe {
+            width: 100%;
+            min-height: 380px;
+            border: 1px solid #ccc;
+            border-radius: 12px;
+            margin-top: 12px;
+            background: white;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 6px;
+            margin: 15px 0;
+        }
+
+        .tab {
+            flex: 1;
+            padding: 10px;
+            background: #ddd;
+            border-radius: 10px 10px 0 0;
+            text-align: center;
+            cursor: pointer;
+            font-weight: 500;
+            transition: 0.2s;
+        }
+
+        .tab.active {
+            background: #007BFF;
+            color: white;
+        }
+
+        .link-box {
+            word-wrap: break-word;
+            margin-top: 12px;
+            font-size: 15px;
+            background: #f1f1f1;
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px dashed #ccc;
+        }
+
+        /* Spinner */
+        .spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #007BFF;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            animation: spin 1s linear infinite;
+            margin: 10px auto;
+        }
+
+        @keyframes spin {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div id="landing">
+            <h1>🚀 HOST Your Webpage By Abuzar</h1>
+            <button class="btn-blue" onclick="showSimple()">⚡ Simple Program</button>
+            <button class="btn-pink" onclick="showAdvanced()">💻 HTML + CSS + JS</button>
+            <!-- ✅ New Button -->
+            <button class="btn-orange"
+                onclick="window.open('https://whatsapp.com/channel/0029VbBWe1a2Jl8KrizxGm1X', '_blank')">📢 Join
+                Channel</button>
+            <button class="btn-orange"
+                onclick="window.open('https://chat.whatsapp.com/E9MRWS7QjNu0gW31S5Ci5s?mode=ems_copy_t', '_blank')">Join
+                WA Group</button>
+        </div>
+
+        <p id="hostedCount" style="font-weight:bold; margin-top:10px; text-align:center;">
+            Total hosted pages: ...
+        </p>
+
+        <!-- Simple -->
+        <div id="simple" class="hidden">
+            <h2>⚡ Simple Program </h2>
+            <input id="simpleFileName" type="text" placeholder="Enter webpage name (e.g. Abuzar)" />
+            <textarea id="simpleInput" placeholder="Write your HTML, CSS, JS here..."></textarea>
+            <h3>🔍 Live Preview:</h3>
+            <iframe id="simplePreview"></iframe>
+            <button class="btn-green" onclick="generateLink('simple')">Generate Link</button>
+            <div id="simpleStatus"></div>
+            <button class="btn-gray hidden" id="copySimple" onclick="copyLink('simple')">Copy Link</button>
+            <p id="simpleLink" class="link-box"></p>
+        </div>
+
+        <!-- Advanced -->
+        <div id="advanced" class="hidden">
+            <h2>💻 Multi Program (HTML CSS JS)</h2>
+            <input id="advancedFileName" type="text" placeholder="Enter webpage name (e.g. zerox)" />
+            <div class="tabs">
+                <div class="tab active" onclick="switchTab('html')">index.html</div>
+                <div class="tab" onclick="switchTab('css')">style.css</div>
+                <div class="tab" onclick="switchTab('js')">script.js</div>
+            </div>
+            <textarea id="htmlInput" placeholder="<h1>Hello World</h1>"></textarea>
+            <textarea id="cssInput" class="hidden" placeholder="body { background-color: lightblue; }"></textarea>
+            <textarea id="jsInput" class="hidden" placeholder="alert('Hello World');"></textarea>
+            <h3>🔍 Live Preview:</h3>
+            <iframe id="advancedPreview"></iframe>
+            <button class="btn-green" onclick="generateLink('advanced')">Generate Link</button>
+            <div id="advancedStatus"></div>
+            <button class="btn-gray hidden" id="copyAdvanced" onclick="copyLink('advanced')">Copy Link</button>
+            <p id="advancedLink" class="link-box"></p>
+        </div>
+    </div>
+
+    <script>
+        /* JS same rahega (aapke diye hue code ka logic) */
+        const counterGistID = "fecfe68755472940ec1958fb5eb58f6e";
+        const token = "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";
+        const tinyToken = "fJ3sNwz8VqrgXm7wgIrwn4jYlw2gaJfof8mUy8tDJvOMhSh0iHoxmZmvq3CD";
+
+        async function loadHostedCount() {
+            const res = await fetch(`https://api.github.com/gists/${counterGistID}`);
+            const data = await res.json();
+            const currentCount = parseInt(data.files["counter.txt"].content) || 0;
+            document.getElementById("hostedCount").innerText = "Total hosted pages: " + currentCount;
+        }
+        loadHostedCount();
+
+        async function incrementHostedCount() {
+            const res = await fetch(`https://api.github.com/gists/${counterGistID}`, {
+                headers: { "Authorization": "token " + token }
+            });
+            const data = await res.json();
+            let currentCount = parseInt(data.files["counter.txt"].content) || 0;
+            currentCount++;
+            await fetch(`https://api.github.com/gists/${counterGistID}`, {
+                method: "PATCH",
+                headers: {
+                    "Authorization": "token " + token,
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    files: { "counter.txt": { content: currentCount.toString() } }
+                })
+            });
+            document.getElementById("hostedCount").innerText = "Total hosted pages: " + currentCount;
+        }
+
+        const usedFileNames = {};
+        function showSimple() {
+            document.getElementById('landing').classList.add('hidden');
+            document.getElementById('simple').classList.remove('hidden');
+            setupPreview('simple');
+        }
+        function showAdvanced() {
+            document.getElementById('landing').classList.add('hidden');
+            document.getElementById('advanced').classList.remove('hidden');
+            setupPreview('advanced');
+        }
+        function switchTab(type) {
+            ["html", "css", "js"].forEach(id => {
+                document.getElementById(id + "Input").classList.add("hidden");
+                document.querySelector(`.tab[onclick="switchTab('${id}')"]`).classList.remove("active");
+            });
+            document.getElementById(type + "Input").classList.remove("hidden");
+            document.querySelector(`.tab[onclick="switchTab('${type}')"]`).classList.add("active");
+        }
+        function setupPreview(mode) {
+            if (mode === 'simple') {
+                document.getElementById("simpleInput").addEventListener("input", () => {
+                    document.getElementById("simplePreview").srcdoc = document.getElementById("simpleInput").value;
+                });
+            } else {
+                const update = () => {
+                    const html = document.getElementById("htmlInput").value;
+                    const css = `<style>${document.getElementById("cssInput").value}</style>`;
+                    const js = `<script>${document.getElementById("jsInput").value}<\/script>`;
+                    document.getElementById("advancedPreview").srcdoc = html + css + js;
+                };
+                ["htmlInput", "cssInput", "jsInput"].forEach(id => {
+                    document.getElementById(id).addEventListener("input", update);
+                });
+            }
+        }
+        function getUniqueFileName(baseName) {
+            if (!usedFileNames[baseName]) {
+                usedFileNames[baseName] = 0;
+                return baseName + ".html";
+            } else {
+                usedFileNames[baseName]++;
+                return baseName + "_" + usedFileNames[baseName] + ".html";
+            }
+        }
+        async function shortenURL(longUrl) {
+            try {
+                const res = await fetch("https://api.tinyurl.com/create", {
+                    method: "POST",
+                    headers: {
+                        "Authorization": "Bearer " + tinyToken,
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({ url: longUrl, domain: "tinyurl.com" })
+                });
+                const data = await res.json();
+                return data.data.tiny_url || longUrl;
+            } catch { return longUrl; }
+        }
+        async function generateLink(mode) {
+            alert("🚀 JOIN OUR WHATSAPP GROUP AND CHANNEL");
+
+            let content = "", baseName = "";
+            let statusBox = document.getElementById(mode + "Status");
+            let linkBox = document.getElementById(mode + "Link");
+            statusBox.innerHTML = "";
+            linkBox.innerHTML = "";
+
+            if (mode === 'simple') {
+                content = document.getElementById("simpleInput").value.trim();
+                baseName = document.getElementById("simpleFileName").value.trim();
+            } else {
+                const html = document.getElementById("htmlInput").value.trim();
+                const css = document.getElementById("cssInput").value.trim();
+                const js = document.getElementById("jsInput").value.trim();
+                baseName = document.getElementById("advancedFileName").value.trim();
+                content = html + "\n<style>" + css + "</style>\n<script>" + js + "<\/script>";
+            }
+
+            // ✅ Validation check
+            if (!baseName) {
+                alert("⚠️ Please enter a webpage name first!");
+                return;
+            }
+            if (!content) {
+                alert("⚠️ Please write your program/code first!");
+                return;
+            }
+
+            // ✅ Agar dono diye hain tabhi aage chalega
+            statusBox.innerHTML = '<div class="spinner"></div><p>Generating link...</p>';
+
+            const fileName = getUniqueFileName(baseName);
+            const res = await fetch("https://api.github.com/gists", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    "Authorization": "token " + token
+                },
+                body: JSON.stringify({
+                    description: "Webpage generated by Abuzar",
+                    public: true,
+                    files: { [fileName]: { content } }
+                })
+            });
+            const data = await res.json();
+            const rawUrl = data.files[fileName].raw_url;
+            const liveLink = `https://htmlpreview.github.io/?${rawUrl}`;
+            const shortLink = await shortenURL(liveLink);
+            statusBox.innerHTML = "✅ Link generated successfully!";
+            linkBox.innerHTML = `Link: <a href="${shortLink}" target="_blank">${shortLink}</a>`;
+            if (mode === 'simple') { document.getElementById("copySimple").classList.remove("hidden"); }
+            else { document.getElementById("copyAdvanced").classList.remove("hidden"); }
+        }
+        function copyLink(mode) {
+            let link = mode === 'simple'
+                ? document.querySelector("#simpleLink a")?.href
+                : document.querySelector("#advancedLink a")?.href;
+            if (link) {
+                navigator.clipboard.writeText(link);
+                alert("✅ Link copied: " + link);
+            }
+        }
+        incrementHostedCount();
+    </script>
+</body>
+
+</html>
